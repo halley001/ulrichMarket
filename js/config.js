@@ -3,7 +3,7 @@ window.SHOP = {
   name: "ulrichMarket",
   tagline: "Style and smart gadgets, delivered across Cameroon",
   // WhatsApp number in international format, digits only, no "+" or spaces.
-  whatsappNumber: "237671472462",
+  whatsappNumber: "237670741343",
   currency: "XAF",
   locale: "fr-FR",
 };

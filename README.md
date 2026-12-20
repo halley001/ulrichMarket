@@ -11,7 +11,7 @@ A static online shop: plain HTML, CSS and JavaScript, with no build step. Custom
 
 Edit `js/config.js`:
 
-- `whatsappNumber`: the number orders are sent to, digits only with the country code (for example `237671472462`).
+- `whatsappNumber`: the number orders are sent to, digits only with the country code (for example `237670741343`).
 - `name`, `tagline`: the shop name and tagline.
 
 ## Edit products and prices
