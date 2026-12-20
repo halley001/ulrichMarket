@@ -1,24 +1,26 @@
 // Product catalogue.
 // variants (optional): [{ name, price, img }] for styles with different prices; img is the photo index.
 // price: whole FCFA amount. 0 shows "Price on request" and the item is ordered without a price.
+// hero (optional): index of the photo used in the 3D carousel, so it differs from the card photo.
 // images: the first image is the card photo. To add a photo, put the .jpg in the product's
 // img/<folder>/ and add { src, alt, w, h } here (w and h are the pixel size; they prevent layout jumps).
 window.PRODUCTS = [
   {
     id: "photochromic-glasses",
+    hero: 9, // photo shown in the 3D carousel
     name: "Anti blue light and photochromic glasses",
     category: "Glasses",
     price: 0,
     // img = index of the matching photo in images below.
     variants: [
-      { name: "Photochromic lenses, glasses only", price: 8000, img: 11 },
-      { name: "Photochromic lenses with accessories", price: 11000, img: 11 },
-      { name: "Anti blue light, browline frame, glasses only", price: 7000, img: 10 },
+      { name: "Photochromic lenses, glasses only", price: 8000, img: 9 },
+      { name: "Photochromic lenses with accessories", price: 11000, img: 9 },
+      { name: "Anti blue light, browline frame, glasses only", price: 7000, img: 8 },
       { name: "Anti blue light, browline frame with accessories", price: 10000, img: 0 },
-      { name: "Anti blue light, classic frame, glasses only", price: 5000, img: 9 },
-      { name: "Anti blue light, classic frame with accessories", price: 8000, img: 9 },
-      { name: "Anti blue light, rimless frame, glasses only", price: 3000, img: 7 },
-      { name: "Anti blue light, rimless frame with accessories", price: 6000, img: 7 },
+      { name: "Anti blue light, classic frame, glasses only", price: 5000, img: 7 },
+      { name: "Anti blue light, classic frame with accessories", price: 8000, img: 7 },
+      { name: "Anti blue light, rimless frame, glasses only", price: 3000, img: 5 },
+      { name: "Anti blue light, rimless frame with accessories", price: 6000, img: 5 },
     ],
     description:
       "Browline, classic and rimless frames with chrome-finish details, in two lens types. Anti blue light lenses filter the blue light from phone and computer screens. Photochromic lenses do the same and also darken outdoors in the sun. Buy the glasses alone, or with accessories (case and cleaning cloth).",
@@ -28,8 +30,6 @@ window.PRODUCTS = [
       { src: "img/glasses/anti-blue-light-glasses-clear-silver-browline.jpg", alt: "Clear and silver browline glasses on a grey cleaning cloth", w: 960, h: 1280 },
       { src: "img/glasses/anti-blue-light-glasses-tortoiseshell-gold-browline.jpg", alt: "Tortoiseshell and gold browline glasses with cases", w: 960, h: 1280 },
       { src: "img/glasses/anti-blue-light-glasses-grey-silver-browline.jpg", alt: "Smoky grey and silver browline glasses with cases", w: 960, h: 1280 },
-      { src: "img/glasses/anti-blue-light-glasses-black-gold-ornate-bridge.jpg", alt: "Black and gold glasses with an ornate metal bridge", w: 960, h: 1280 },
-      { src: "img/glasses/anti-blue-light-glasses-black-gold-engraved-temples.jpg", alt: "Black and gold glasses with engraved metal temples", w: 960, h: 1280 },
       { src: "img/glasses/rimless-anti-blue-light-glasses-silver-and-gold.jpg", alt: "Two pairs of rimless glasses, one silver and one gold, with black temples", w: 1170, h: 1155 },
       { src: "img/glasses/anti-blue-light-glasses-four-frames-with-case.jpg", alt: "Four pairs of blue light glasses lined up on a green case", w: 960, h: 1280 },
       { src: "img/glasses/anti-blue-light-glasses-clear-and-black-frames.jpg", alt: "Side view of clear and black frames with cross details on the hinges", w: 960, h: 1280 },
@@ -39,6 +39,7 @@ window.PRODUCTS = [
   },
   {
     id: "sunglasses",
+    hero: 1, // photo shown in the 3D carousel
     name: "Sunglasses",
     category: "Glasses",
     price: 0,
@@ -61,6 +62,7 @@ window.PRODUCTS = [
   },
   {
     id: "mini-sealer",
+    hero: 3, // photo shown in the 3D carousel
     name: "Mini bag sealer",
     category: "Kitchen",
     price: 0,
@@ -76,11 +78,11 @@ window.PRODUCTS = [
       { src: "img/mini-sealer/mini-bag-sealer-white-battery-compartment.jpg", alt: "White mini sealer with its battery compartment open", w: 1084, h: 1280 },
       { src: "img/mini-sealer/rechargeable-mini-bag-sealer-navy-and-white.jpg", alt: "Navy and white rechargeable mini sealers with their box", w: 1150, h: 1151 },
       { src: "img/mini-sealer/rechargeable-mini-bag-sealer-white-usb-c.jpg", alt: "White and grey rechargeable mini sealer with a USB-C port", w: 1024, h: 1280 },
-      { src: "img/mini-sealer/mini-sealer-2000-fcfa-flyer.jpg", alt: "Mini sealer flyer showing the 2000 FCFA price and features", w: 720, h: 1280 },
     ],
   },
   {
     id: "mini-vacuum-sealer",
+    hero: 1, // photo shown in the 3D carousel
     name: "Mini vacuum sealer",
     category: "Kitchen",
     price: 10000,
@@ -93,6 +95,7 @@ window.PRODUCTS = [
   },
   {
     id: "wig-hats",
+    hero: 1, // photo shown in the 3D carousel
     name: "Wig hats",
     category: "Wig hats",
     price: 10000,
@@ -112,6 +115,7 @@ window.PRODUCTS = [
   },
   {
     id: "iphone-cases",
+    hero: 1, // photo shown in the 3D carousel
     name: "Chrome-finish iPhone cases",
     category: "Phone cases",
     price: 0,
@@ -140,6 +144,7 @@ window.PRODUCTS = [
   },
   {
     id: "bracelet-chain",
+    hero: 4, // photo shown in the 3D carousel
     name: "Chrome bracelet and chain",
     category: "Jewelry",
     price: 0,

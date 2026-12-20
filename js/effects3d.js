@@ -10,7 +10,11 @@
     const ring = document.getElementById("ring");
     const stage = document.getElementById("ringStage");
     if (!ring || !window.Shop) return;
-    const items = window.Shop.products.map((p) => ({ p, img: window.Shop.imagesOf(p)[0] }));
+    // Use each product's "hero" photo so the carousel doesn't repeat the card photos below it.
+    const items = window.Shop.products.map((p) => {
+      const imgs = window.Shop.imagesOf(p);
+      return { p, img: imgs[p.hero] || imgs[0] };
+    });
     const n = items.length;
     ring.innerHTML = items
       .map(({ p, img }) => `<button class="ring-item" type="button" data-id="${p.id}" aria-label="View ${p.name.replace(/"/g, "")}">

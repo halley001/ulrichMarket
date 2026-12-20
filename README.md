@@ -32,7 +32,7 @@ Everything is in `js/products.js`, one block per product.
    ```
    `alt` describes the photo in one sentence. `w`/`h` are its size in pixels (right-click the file > Properties > Details).
 
-The first photo in the list is the one shown on the product card and in the 3D carousel.
+The first photo in the list is the one shown on the product card. `hero` (optional) picks a different photo, by position, for the 3D carousel so the two don't repeat.
 
 ## Image folders
 
