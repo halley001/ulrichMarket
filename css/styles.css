@@ -141,6 +141,9 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 
 .site-footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 0.9rem; }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.credit { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 0.82rem; }
+.credit a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.credit a:hover { opacity: 0.7; }
 
 /* Overlays */
 .overlay {
