@@ -12,6 +12,7 @@ A static online shop: plain HTML, CSS and JavaScript, with no build step. Custom
 Edit `js/config.js`:
 
 - `whatsappNumber`: the number orders are sent to, digits only with the country code (for example `237670741343`).
+- `tiktokUrl`: the TikTok profile linked in the footer. Leave it empty (`""`) to hide the link.
 - `name`, `tagline`: the shop name and tagline.
 
 ## Edit products and prices

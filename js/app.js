@@ -340,6 +340,7 @@
   $("#year").textContent = new Date().getFullYear();
   const fw = $("#footerWa");
   if (SHOP.whatsappNumber) fw.href = `https://wa.me/${SHOP.whatsappNumber}`; else fw.hidden = true;
+  if (SHOP.tiktokUrl) { const ft = $("#footerTt"); ft.href = SHOP.tiktokUrl; ft.hidden = false; }
   renderFilters();
   renderGrid();
   renderCart();
