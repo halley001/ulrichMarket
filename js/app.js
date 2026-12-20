@@ -207,9 +207,9 @@
     cart.forEach((i, n) => {
       const p = byId[i.id];
       const u = unitPrice(i);
-      const name = p.name + (i.variant ? ` (${i.variant})` : "");
-      if (u > 0) { total += u * i.qty; lines.push(`${n + 1}. ${name} x ${i.qty} = ${fmt(u * i.qty)}`); }
-      else { unpriced = true; lines.push(`${n + 1}. ${name} x ${i.qty} (price to confirm)`); }
+      const name = p.name + (i.variant ? ` – ${i.variant}` : "");
+      if (u > 0) { total += u * i.qty; lines.push(`${n + 1}. ${name} × ${i.qty} = ${fmt(u * i.qty)}`); }
+      else { unpriced = true; lines.push(`${n + 1}. ${name} × ${i.qty} (price to confirm)`); }
     });
     lines.push("", `Total: ${fmt(total)}${unpriced ? " + items with price to confirm" : ""}`);
     return { text: lines.join("\n"), total, unpriced };
@@ -228,21 +228,25 @@
       box.innerHTML = cart
         .map((i, k) => {
           const p = byId[i.id];
-          const img = imagesOf(p)[0];
+          // Show the photo of the chosen style, not just the product's main photo.
+          const v = i.variant && variantsOf(p).find((x) => x.name === i.variant);
+          const img = imagesOf(p)[v && v.img != null ? v.img : 0] || imagesOf(p)[0];
           const u = unitPrice(i);
           return `<div class="cart-item">
             <img src="${esc(img.src)}" alt="" width="60" height="60" loading="lazy">
             <div>
               <div class="t">${esc(p.name)}</div>
               ${i.variant ? `<div class="v">${esc(i.variant)}</div>` : ""}
-              <div class="p">${u > 0 ? `${i.qty} × ${esc(fmt(u))}` : "Price on request"}</div>
               <div class="qty">
                 <button class="icon-btn" data-k="${k}" data-d="-1" aria-label="Decrease quantity">&minus;</button>
                 <span>${i.qty}</span>
                 <button class="icon-btn" data-k="${k}" data-d="1" aria-label="Increase quantity">+</button>
               </div>
             </div>
-            <button class="remove" data-rm="${k}">Remove</button>
+            <div class="end">
+              <span class="line-total${u > 0 ? "" : " request"}">${u > 0 ? esc(fmt(u * i.qty)) : "Price on request"}</span>
+              <button class="remove" data-rm="${k}" aria-label="Remove ${esc(p.name)}">Remove</button>
+            </div>
           </div>`;
         })
         .join("");

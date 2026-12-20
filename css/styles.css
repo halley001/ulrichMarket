@@ -197,10 +197,14 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 .cart-item { display: grid; grid-template-columns: 60px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; background: var(--surface-2); }
 .cart-item .t { font-weight: 600; font-size: 0.92rem; line-height: 1.3; }
-.cart-item .v, .cart-item .p { font-size: 0.82rem; color: var(--muted); }
+.cart-item .v { font-size: 0.82rem; color: var(--muted); }
 .cart-item .qty { padding: 2px; gap: 6px; margin-top: 4px; width: max-content; }
 .cart-item .qty .icon-btn { width: 26px; height: 26px; font-size: 0.95rem; }
-.remove { border: 0; background: none; color: var(--muted); font-size: 0.8rem; text-decoration: underline; }
+.cart-item { align-items: start; }
+.cart-item .end { display: flex; flex-direction: column; align-items: end; justify-content: space-between; align-self: stretch; gap: 6px; }
+.line-total { font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
+.line-total.request { font-weight: 500; font-size: 0.8rem; color: var(--muted); }
+.remove { border: 0; background: none; color: var(--muted); font-size: 0.8rem; text-decoration: underline; padding: 6px 0 0; }
 .empty { text-align: center; color: var(--muted); padding: 48px 12px; }
 .drawer-foot { padding: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
 .total-row { display: flex; justify-content: space-between; font-size: 1.1rem; }
