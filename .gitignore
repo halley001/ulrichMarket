@@ -1,0 +1,14 @@
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# Personal Claude Code settings (launch.json stays tracked)
+.claude/settings.local.json
+
+# Dependencies, if anyone runs npm install
+node_modules/
