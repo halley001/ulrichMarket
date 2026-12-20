@@ -10,6 +10,8 @@
     style: "currency", currency: SHOP.currency || "XAF", maximumFractionDigits: 0,
   });
   const fmt = (n) => money.format(n);
+  // WhatsApp message amounts: "12.000 FCFA" (dot separator) so chat apps never wrap a number across lines.
+  const fmtMsg = (n) => `${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} FCFA`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
@@ -208,10 +210,10 @@
       const p = byId[i.id];
       const u = unitPrice(i);
       const name = p.name + (i.variant ? ` – ${i.variant}` : "");
-      if (u > 0) { total += u * i.qty; lines.push(`${n + 1}. ${name} × ${i.qty} = ${fmt(u * i.qty)}`); }
+      if (u > 0) { total += u * i.qty; lines.push(`${n + 1}. ${name} × ${i.qty} = ${fmtMsg(u * i.qty)}`); }
       else { unpriced = true; lines.push(`${n + 1}. ${name} × ${i.qty} (price to confirm)`); }
     });
-    lines.push("", `Total: ${fmt(total)}${unpriced ? " + items with price to confirm" : ""}`);
+    lines.push("", `Total: ${fmtMsg(total)}${unpriced ? " + items with price to confirm" : ""}`);
     return { text: lines.join("\n"), total, unpriced };
   }
 
