@@ -140,9 +140,10 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 .steps span { color: var(--muted); }
 
 .site-footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 0.9rem; }
-.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.footer-row a { display: inline-block; padding: 10px 0; }
 .credit { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 0.82rem; }
-.credit a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.credit a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; display: inline-block; padding: 8px 2px 2px; }
 .credit a:hover { opacity: 0.7; }
 
 /* Overlays */
@@ -209,6 +210,7 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 .toast {
   position: fixed; left: 50%; bottom: 20px; z-index: 60; translate: -50% 140%;
   background: var(--ink); color: var(--on-ink); padding: 10px 18px; border-radius: 999px;
-  font-size: 0.92rem; transition: translate 0.3s; pointer-events: none; max-width: calc(100% - 32px);
+  font-size: 0.92rem; transition: translate 0.3s, opacity 0.3s, visibility 0.3s; pointer-events: none; max-width: calc(100% - 32px);
+  opacity: 0; visibility: hidden;
 }
-.toast.show { translate: -50% 0; }
+.toast.show { translate: -50% 0; opacity: 1; visibility: visible; }
